@@ -151,8 +151,8 @@ void main(){
     vec4 secondLowerCell=renderCell(targetCell-vec2(0.,2.),cellSize,halfSize);
     if(secondLowerCell.a>result.a) result=secondLowerCell;
   }
-  vec3 color=mix(uBackgroundColor,result.rgb,result.a);
-  fragColor=vec4(result.rgb,result.a);
+  // Keep transparent fragments black for the premultiplied canvas compositor.
+  fragColor=vec4(result.rgb*result.a,result.a);
 }
 `;
 
@@ -166,7 +166,7 @@ function hexToRgb(color        )                           {
 
 /** Shared visual kernel; React owns only its settings and error view. */
 export function startBlinkingSquaresKernel(canvas                  ,configRef                        ,setError                            ,onError                          ,onOpeningReady                                        ,onRestore          ){
-    const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false, antialias: false, depth: false, powerPreference: "low-power" });
+    const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, powerPreference: "low-power" });
     if (!gl) { const message = "WebGL2 is not available in this browser."; setError(message); onError?.(message); return; }
     let program                      = null;
     let vertexArray                                = null;

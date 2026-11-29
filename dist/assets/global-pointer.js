@@ -1,4 +1,4 @@
-import {mountBlinkingSquares} from './pointer-squares.js?v=33-global-pointer';
+import {mountBlinkingSquares} from './pointer-squares.js?v=56-pointer-alpha';
 const host=document.createElement('div');
 host.setAttribute('aria-hidden','true');
 Object.assign(host.style,{position:'fixed',inset:'0',pointerEvents:'none',overflow:'hidden',zIndex:'9990'});
