@@ -1,5 +1,5 @@
 import {stockopolySection} from '/assets/stockopoly-sections.js?v=37-stock-layout';
-import {portfolioShell} from '/assets/portfolio-shell.js?v=13-shared-shell';
+import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=57-contact-card';
 import {interceptionSection} from '/assets/interception-sections.js?v=28-interception';
 import {hypertypeSection} from '/assets/hypertype-sections.js?v=49-image-only';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -27,6 +27,7 @@ export function mountProjectPage(app,p){
  const layout=video?'video-case':sectioned?(p.id==='reheaven'?'reheaven-case':p.id==='hypertype'?'hypertype-case':'wass-case'):'';
  document.body.classList.add('portfolio-mode','case-mode');
  app.innerHTML=`<article class="case-page ${layout}" aria-label="${esc(p.title)} 作品详情">${portfolioShell('work')}<aside class="case-info"><h1>${esc(p.title)}</h1><dl><div class="case-about-row"><dt>About</dt><dd><p>${esc(p.summary)}</p>${(p.description||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</dd></div><div><dt>Role</dt><dd>${esc(p.tags).split(' / ').join('<br>')}</dd></div></dl><a class="case-back" href="/work">Back to work →</a></aside><div class="case-gallery">${video}${gallery||(!video&&!sectioned?'<p class="case-empty">Project images coming soon.</p>':'')}<a class="case-gallery-back" href="/work">Back to work →</a></div>${pictures.length?`<nav class="case-thumbnails" aria-label="项目图片导航">${pictures.map((g,i)=>`<button type="button" data-image="${i}" aria-label="跳转到第 ${i+1} 张：${esc(g[1])}"><img src="${esc(asset(sectioned?g[0]+'-thumb':g[0]))}" alt="" width="160" height="120" decoding="async"></button>`).join('')}</nav>`:''}<span class="case-scroll">Scroll</span></article>`;
+ bindContactCard(app);
  if(films.length)bindFilmSelection(app,films);
  const figures=[...app.querySelectorAll(sectioned?'.wass-section[id]':'.case-figure[id]')],buttons=[...app.querySelectorAll('.case-thumbnails button')];
  let frame=0,disposed=false,active=-1;

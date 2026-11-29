@@ -36,7 +36,7 @@
  .case-page .site-copyright{left:7%;top:48px;writing-mode:horizontal-tb;font-size:8px}
  .case-page .site-menu-label{display:none}
  .case-page .site-chrome .site-nav{left:7%;right:7%;top:82px;flex-direction:row;justify-content:flex-start;gap:18px}
- .case-page .site-chrome .site-nav a{font-size:20px;min-height:44px;display:flex;align-items:center}
+ .case-page .site-chrome .site-nav :is(a,button){font-size:20px;min-height:44px;display:flex;align-items:center}
  .case-page .site-location,.case-page .site-email{display:none}
  body.case-mode .language-toggle{left:auto;right:7%;top:16px}
  .case-info h1{margin:0 0 26px;font-size:24px}.case-info dl>div{grid-template-columns:20% 80%;margin-bottom:24px}.case-back{margin-left:20%;font-size:13px}
