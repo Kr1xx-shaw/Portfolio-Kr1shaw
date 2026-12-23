@@ -1,12 +1,76 @@
 import {mountPaperBackground} from '/assets/paper-background.js?v=33-global-pointer';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=57-contact-card';
+import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
 export function mountPortfolio(app,items,{work=false}={}){
+ const compact=matchMedia('(max-width:700px)');
+ let cleanup;
+ function mount(){
+  cleanup?.();
+  cleanup=renderPortfolio(app,items,work,compact.matches);
+ }
+ mount();
+ compact.addEventListener('change',mount);
+ return ()=>{compact.removeEventListener('change',mount);cleanup()};
+}
+
+function renderPortfolio(app,items,work,mobile){
  document.body.classList.add('portfolio-mode');
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const url=p=>'/project/'+encodeURIComponent(p.id);
  const image=p=>p.cover.startsWith('/media/')?p.cover:'/assets/'+p.cover+'.webp';
+ const intro=`<section class="landing-cover" aria-label="Xichen Zhao — Kris Shaw"><div class="hero-paper-background" aria-hidden="true"></div><div class="hero-art"><img class="hero-avatar" src="/assets/home-avatar.png" alt="Kris Shaw 的 3D 人偶" fetchpriority="high" draggable="false"></div><button class="hero-enter" aria-label="向下拉开首页进入作品页"></button></section><div class="hero-title-layer"><div class="hero-art"><div class="hero-name"><h1>XICHEN<br>ZHAO</h1><p>KRIS SHAW</p></div></div></div>`;
+ if(mobile){
+  const number=n=>String(n).padStart(2,'0');
+  const label=tag=>tag.replace(/[A-Z]{2,}/g,t=>['AI','UI','MIDI'].includes(t)?t:t[0]+t.slice(1).toLowerCase());
+  const ratios={'hypertype':'1800/1350','wass-fresh':'2200/1558',interception:'1672/941',stockopoly:'2029/1376','slime-pub':'3828/1962',reheaven:'2400/1600','unreal-engine-horror-lighting-practice':'1379/1141'};
+  const cards=items.map((p,i)=>{
+   const roles=(p.roles||p.tags).split(' / ').map(tag=>`<span>${esc(label(tag))}</span>`).join(' · ');
+   return `<a class="work-entry" href="${url(p)}" data-work-id="${esc(p.id)}">
+    ${p.imagesPending?'':`<img style="aspect-ratio:${ratios[p.id]||'16/9'}" src="${esc(image(p))}" alt="" loading="${i<2?'eager':'lazy'}" decoding="async">`}
+    <div class="entry-heading"><small>${number(i+1)}</small><h2>${esc(p.title)}</h2><span aria-hidden="true">↗</span></div>
+    <div class="entry-roles">${roles}</div></a>`;
+  }).join('');
+  app.innerHTML=`${work?'':`<section class="mobile-intro">
+    <div class="hero-paper-background" aria-hidden="true"></div>
+    <span class="intro-field">Visual / Multimedia</span>
+    <div class="intro-signature"><h1>XICHEN<br>ZHAO</h1><p>KRIS SHAW</p></div>
+    <button class="hero-enter"><span>Selected work</span><span aria-hidden="true">↓</span></button>
+   </section>`}
+   <section class="work-feed">${portfolioShell('work')}
+    <div class="feed-heading"><h1>Selected work</h1><span><b>01</b> / ${number(items.length)}</span></div>
+    ${cards}
+   </section>`;
+  bindContactCard(app);
+  const feed=app.querySelector('.work-feed'),heading=feed.querySelector('.feed-heading');
+  const entries=[...feed.querySelectorAll('.work-entry')],counter=heading.querySelector('b');
+  const background=app.querySelector('.hero-paper-background');
+  const dispose=background?mountPaperBackground(background,{home:true}):null;
+  app.querySelector('.hero-enter')?.addEventListener('click',()=>feed.scrollIntoView({
+   behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'
+  }));
+  let frame=0;
+  function update(){
+   frame=0;
+   app.querySelector('.mobile-intro')?.classList.toggle('passed',feed.getBoundingClientRect().top<60);
+   const limit=heading.getBoundingClientRect().bottom+Math.min(100,innerHeight*.15);
+   let active=entries.findIndex(entry=>entry.getBoundingClientRect().bottom>limit);
+   if(active<0||scrollY+innerHeight>=document.documentElement.scrollHeight-2)active=entries.length-1;
+   const current=number(active+1);
+   if(current!==counter.textContent)counter.textContent=current;
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(update)}
+  const watch=new ResizeObserver(schedule);
+  watch.observe(feed);
+  window.addEventListener('scroll',schedule,{passive:true});
+  const saved=entries.find(entry=>entry.dataset.workId===history.state?.workId);
+  if(saved)saved.scrollIntoView({block:'start',behavior:'instant'});
+  schedule();
+  return ()=>{
+   watch.disconnect();dispose?.();cancelAnimationFrame(frame);
+   window.removeEventListener('scroll',schedule);document.body.classList.remove('portfolio-mode');
+  };
+ }
  const summaries={hypertype:'An exploration of letterforms through typography, print and motion.','wass-fresh':'A seasonal produce brand connecting packaging and digital experiences.',interception:'Playful characters bringing plant-based food closer to everyday life.',stockopoly:'Turning financial decisions and emotions into a playable experience.',seahi:'Connecting seafood shopping, information and character design.',greenhouse:'An interactive spatial narrative exploring protection and control.'};
- app.innerHTML=`<div class="portfolio-track"><section class="portfolio-stage" aria-label="Selected work"><div class="work-surface">${portfolioShell('work')}<div class="work-meta"><dl><dt>Project</dt><dd class="meta-title"></dd><dt>Role</dt><dd class="meta-role"></dd></dl><dl class="meta-context"><dt>Context</dt><dd>Selected work</dd><dt>Focus</dt><dd class="meta-focus"></dd></dl></div><div class="work-art" aria-label="项目封面"></div><nav class="work-index" aria-label="选择项目">${items.map((p,i)=>`<button data-select="${i}" aria-label="查看 ${esc(p.title)}"><span class="index-category">${esc(p.tags.split(' / ')[0])}</span><strong>${esc(p.title)}</strong><span class="index-rule">—</span><span class="index-summary">${esc(summaries[p.id]||p.summary)}</span></button>`).join('')}</nav><div class="work-count"><span>Selected work</span><b>01</b><small>/${String(items.length).padStart(2,'0')}</small></div><div class="work-controls"><button class="work-prev" aria-label="上一个项目">↑</button><button class="work-next" aria-label="下一个项目">↓</button></div><a class="view-project">View project ↗</a><span class="work-scroll">Scroll</span><a class="work-owner" href="/admin">Manage</a></div><section class="landing-cover" aria-label="Xichen Zhao — Kris Shaw"><div class="hero-paper-background" aria-hidden="true"></div><div class="hero-art"><img class="hero-avatar" src="/assets/home-avatar.png" alt="Kris Shaw 的 3D 人偶" fetchpriority="high" draggable="false"></div><button class="hero-enter" aria-label="向下拉开首页进入作品页"></button></section><div class="hero-title-layer"><div class="hero-art"><div class="hero-name"><h1>XICHEN<br>ZHAO</h1><p>KRIS SHAW</p></div></div></div></section></div>`;
+ app.innerHTML=`<div class="portfolio-track"><section class="portfolio-stage" aria-label="Selected work"><div class="work-surface">${portfolioShell('work')}<div class="work-meta"><dl><dt>Project</dt><dd class="meta-title"></dd><dt>Role</dt><dd class="meta-role"></dd></dl><dl class="meta-context"><dt>Context</dt><dd>Selected work</dd><dt>Focus</dt><dd class="meta-focus"></dd></dl></div><div class="work-art" aria-label="项目封面"></div><nav class="work-index" aria-label="选择项目">${items.map((p,i)=>`<button data-select="${i}" aria-label="查看 ${esc(p.title)}"><span class="index-category">${esc(p.tags.split(' / ')[0])}</span><strong>${esc(p.title)}</strong><span class="index-rule">—</span><span class="index-summary">${esc(summaries[p.id]||p.summary)}</span></button>`).join('')}</nav><div class="work-count"><span>Selected work</span><b>01</b><small>/${String(items.length).padStart(2,'0')}</small></div><div class="work-controls"><button class="work-prev" aria-label="上一个项目">↑</button><button class="work-next" aria-label="下一个项目">↓</button></div><a class="view-project">View project ↗</a><span class="work-scroll">Scroll</span><a class="work-owner" href="/admin">Manage</a></div>${intro}</section></div>`;
  bindContactCard(app);
  const track=app.querySelector('.portfolio-track'),stage=app.querySelector('.portfolio-stage'),cover=app.querySelector('.landing-cover'),titleLayer=app.querySelector('.hero-title-layer'),art=app.querySelector('.work-art'),index=[...app.querySelectorAll('[data-select]')];
  const disposeBackground=mountPaperBackground(app.querySelector('.hero-paper-background'),{home:true});

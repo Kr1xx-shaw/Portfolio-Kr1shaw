@@ -8,7 +8,8 @@ export function portfolioShell(active) {
    <a class="site-brand" href="/">XICHEN ZHAO</a>
    <small class="site-copyright">© 2026 · Beijing / London / Hong Kong</small>
    <span class="site-menu-label">Menu</span>
-   <nav class="site-nav" aria-label="Portfolio navigation">
+   <button class="mobile-menu" aria-controls="site-nav" aria-label="Menu" aria-expanded="false" type="button"></button>
+   <nav id="site-nav" class="site-nav" aria-label="Portfolio navigation">
     ${link('work', 'WORK', '/work')}${link('about', 'ABOUT', '/about')}
     <button type="button" class="contact-trigger" aria-haspopup="dialog" aria-controls="contact-card">CONTACT</button>
    </nav>
@@ -34,6 +35,20 @@ export function portfolioShell(active) {
 }
 
 export function bindContactCard(container) {
+ const menu=container.querySelector('.mobile-menu');
+ const shell=menu.closest('.site-chrome');
+ function expand(open){
+  menu.setAttribute('aria-expanded',String(open));
+  menu.setAttribute('aria-label',open?'Close menu':'Menu');
+ }
+ menu.addEventListener('click',()=>expand(menu.getAttribute('aria-expanded')!=='true'));
+ shell.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){expand(false);menu.focus()}
+ });
+ shell.addEventListener('focusout',e=>{
+  if(e.relatedTarget&&!shell.contains(e.relatedTarget))expand(false);
+ });
+ shell.querySelector('.site-nav').addEventListener('click',()=>expand(false));
  const trigger = container.querySelector('.contact-trigger');
  const card = container.querySelector('.contact-card');
 

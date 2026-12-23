@@ -1,5 +1,5 @@
 import {mountPaperBackground} from '/assets/paper-background.js?v=33-global-pointer';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=57-contact-card';
+import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
 const software=[['Photoshop',651],['剪映',1826],['Illustrator',940],['Seedance',1235],['Codex',360],['Suno',1535],['Figma',60]];
 const interests=[
  ['Filmmaking',636,232,259,294],['Art & Design',359,256,262,272],
@@ -26,9 +26,53 @@ export function orbitGeometry(i,phase,family='tools'){
  const t=(r-a[0])/(b[0]-a[0]),focus=Math.max(0,1-Math.abs(r));
  return {r,x:a[1]+(b[1]-a[1])*t,y:a[2]+(b[2]-a[2])*t,scale:1+(family==='interests'?.36:.92)*focus**1.4,rotate:Math.sin(r*2)*9*(1-focus),opacity:Math.min(1,(r+2.5)*2,(4.5-r)*2),selected:Math.abs(r)<.5};
 }
+const bio=`<div class="about-copy"><p class="about-statement">A MULTIDISCIPLINARY DESIGNER DRIVEN BY CURIOSITY AND A PASSION FOR EXPLORING THE WORLD. FASCINATED BY EMERGING TECHNOLOGIES, HUMAN BEHAVIOUR, AND THE FORCES SHAPING OUR SOCIETY, WITH A PARTICULAR INTEREST IN ECONOMICS AND FINANCIAL MARKETS.</p><div class="about-year" aria-label="2004"><span>20</span><span>&nbsp;&nbsp;&nbsp;&nbsp;04</span></div><span class="about-and">AND</span><p class="about-personal">BEYOND DESIGN, I’M AN AVID GAMER AND SPORTS ENTHUSIAST WHO ENJOYS EXPERIMENTING WITH IDEAS AND BRINGING THEM TO LIFE THROUGH INTERACTIVE EXPERIENCES AND GAMES OF MY OWN.</p><section class="about-education"><h2>Education</h2><div>University of the Arts London<br>BA (Hons) Graphic and Media Design<br>2023 — 2026</div><div>The Hong Kong Polytechnic University<br>MSc Innovative Multimedia Entertainment<br>Current studies<br>2026 — 2028</div></section><section class="about-experience"><h2>Experience</h2><div>昌荣传播有限公司｜北京</div><div>Charm Communications, Beijing, China</div><div>AI Short Drama Director Intern<br>Jun — Aug 2026</div><div>Storyboarding · AI production · Editing<br>Guidance for new interns<br>World Cup campaigns: Dongpeng / Mengniu</div></section></div><section class="about-capabilities"><h2>Capabilities</h2><p>Visual Identity &amp; Branding<br>Typography &amp; Editorial Design<br>Packaging &amp; Character Design<br>UI &amp; Interactive Experiences<br>Motion &amp; AI Filmmaking<br>3D Spatial Narratives</p></section>`;
 export function mountAboutTools(app){
+ const compact=matchMedia('(max-width:700px)');
+ let cleanup;
+ function mount(){
+  cleanup?.();
+  cleanup=compact.matches?mobileProfile(app):desktopProfile(app);
+ }
+ mount();
+ compact.addEventListener('change',mount);
+ return ()=>{compact.removeEventListener('change',mount);cleanup()};
+}
+
+function mobileProfile(app){
  document.body.classList.add('portfolio-mode');
- app.innerHTML=`<section class="about-stage" aria-label="About Kris Shaw">${portfolioShell('about')}<div class="about-artboard"><div class="about-backdrop"><div class="about-texture" aria-hidden="true"></div><div class="about-copy"><p class="about-statement">A MULTIDISCIPLINARY DESIGNER DRIVEN BY CURIOSITY AND A PASSION FOR EXPLORING THE WORLD. FASCINATED BY EMERGING TECHNOLOGIES, HUMAN BEHAVIOUR, AND THE FORCES SHAPING OUR SOCIETY, WITH A PARTICULAR INTEREST IN ECONOMICS AND FINANCIAL MARKETS.</p><div class="about-year" aria-label="2004"><span>20</span><span>&nbsp;&nbsp;&nbsp;&nbsp;04</span></div><span class="about-and">AND</span><p class="about-personal">BEYOND DESIGN, I’M AN AVID GAMER AND SPORTS ENTHUSIAST WHO ENJOYS EXPERIMENTING WITH IDEAS AND BRINGING THEM TO LIFE THROUGH INTERACTIVE EXPERIENCES AND GAMES OF MY OWN.</p><section class="about-education"><h2>Education</h2><div>University of the Arts London<br>BA (Hons) Graphic and Media Design<br>2023 — 2026</div><div>The Hong Kong Polytechnic University<br>MSc Innovative Multimedia Entertainment<br>Current studies<br>2026 — 2028</div></section><section class="about-experience"><h2>Experience</h2><div>昌荣传播有限公司｜北京</div><div>Charm Communications, Beijing, China</div><div>AI Short Drama Director Intern<br>Jun — Aug 2026</div><div>Storyboarding · AI production · Editing<br>Guidance for new interns<br>World Cup campaigns: Dongpeng / Mengniu</div></section></div><section class="about-capabilities"><h2>Capabilities</h2><p>Visual Identity &amp; Branding<br>Typography &amp; Editorial Design<br>Packaging &amp; Character Design<br>UI &amp; Interactive Experiences<br>Motion &amp; AI Filmmaking<br>3D Spatial Narratives</p></section></div><div class="about-orbit" aria-label="悬浮软件工具" hidden></div><button type="button" class="about-avatar-button" aria-label="点击人偶查看 Skills and Tools" aria-expanded="false"><span class="about-click-hint">CLICK TO KNOW MORE<br>ABOUT ME</span><img class="about-avatar-intro" src="/assets/about-intro-avatar.webp" alt="Kris Shaw 食指向上的 3D 人偶" draggable="false" fetchpriority="high"><img class="about-avatar-tools" data-src="/assets/about-tools-avatar.webp" decoding="async" alt="Kris Shaw 端平手掌展示工具" draggable="false"></button><h1 class="about-tools-title" hidden>SKILLS &amp; TOOLS</h1><span class="orbit-status" role="status" aria-live="polite"></span></div></section>`;
+ const list=items=>items.map(([name],i)=>{
+  const extra=hobbyDetails[name];
+  const content=extra?`<details><summary>${name}</summary><img src="${extra.image}" alt="${extra.title}" loading="lazy"><p>${extra.description}</p></details>`:`<span>${name}</span>`;
+  return `<li><small>${String(i+1).padStart(2,'0')}</small>${content}</li>`;
+ }).join('');
+ // Use the same bio and project credits as desktop, with a linear reading order.
+ app.innerHTML=`<div class="mobile-profile">${portfolioShell('about')}
+  <div class="profile-body"><h1>About</h1>
+   <div class="profile-tabs">${['Profile','Tools','Interests'].map((text,i)=>`<button type="button" aria-controls="profile-${i}" aria-pressed="${i===0}">${text}</button>`).join('')}</div>
+   <section id="profile-0">${bio}</section>
+   <section id="profile-1" hidden><ol>${list(software)}</ol></section>
+   <section id="profile-2" hidden><ol>${list(interests)}</ol></section>
+  </div></div>`;
+ bindContactCard(app);
+ const body=app.querySelector('.profile-body');
+ for(const el of body.querySelectorAll('.about-statement,.about-personal')){
+  el.textContent=el.textContent.toLowerCase().replace(/(^|[.] )[a-z]/g,m=>m.toUpperCase()).replace('i’m','I’m');
+ }
+ body.querySelector('.about-experience div').remove();
+ body.querySelectorAll('[class^="about-"]').forEach(el=>el.className=el.className.replace('about-','profile-'));
+ const tabs=body.querySelectorAll('.profile-tabs button');
+ for(const tab of tabs)tab.addEventListener('click',()=>{
+  for(const item of tabs){
+   item.setAttribute('aria-pressed',String(item===tab));
+   document.getElementById(item.getAttribute('aria-controls')).hidden=item!==tab;
+  }
+ });
+ return ()=>document.body.classList.remove('portfolio-mode');
+}
+function desktopProfile(app){
+ document.body.classList.add('portfolio-mode');
+ app.innerHTML=`<section class="about-stage" aria-label="About Kris Shaw">${portfolioShell('about')}<div class="about-artboard"><div class="about-backdrop"><div class="about-texture" aria-hidden="true"></div>${bio}</div><div class="about-orbit" aria-label="悬浮软件工具" hidden></div><button type="button" class="about-avatar-button" aria-label="点击人偶查看 Skills and Tools" aria-expanded="false"><span class="about-click-hint">CLICK TO KNOW MORE<br>ABOUT ME</span><img class="about-avatar-intro" src="/assets/about-intro-avatar.webp" alt="Kris Shaw 食指向上的 3D 人偶" draggable="false" fetchpriority="high"><img class="about-avatar-tools" data-src="/assets/about-tools-avatar.webp" decoding="async" alt="Kris Shaw 端平手掌展示工具" draggable="false"></button><h1 class="about-tools-title" hidden>SKILLS &amp; TOOLS</h1><span class="orbit-status" role="status" aria-live="polite"></span></div></section>`;
  bindContactCard(app);
  const stage=app.querySelector('.about-stage'),board=app.querySelector('.about-artboard'),avatar=app.querySelector('.about-avatar-button'),orbit=app.querySelector('.about-orbit'),title=app.querySelector('.about-tools-title'),hint=app.querySelector('.about-click-hint'),status=app.querySelector('.orbit-status');
  const disposeBackground=mountPaperBackground(app.querySelector('.about-texture'));

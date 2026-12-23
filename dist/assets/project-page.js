@@ -1,5 +1,5 @@
 import {stockopolySection} from '/assets/stockopoly-sections.js?v=37-stock-layout';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=57-contact-card';
+import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
 import {interceptionSection} from '/assets/interception-sections.js?v=28-interception';
 import {hypertypeSection} from '/assets/hypertype-sections.js?v=49-image-only';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -16,11 +16,14 @@ const sectionMarkup=(s,i)=>{
  const img=(m,j)=>`<figure class="wass-photo"><img src="${asset(m.file)}" alt="${esc(m.alt)}" width="${m.width}" height="${m.height}" ${i===0&&j===0?'fetchpriority="high"':'loading="lazy"'} decoding="async"></figure>`;
  return `<section class="case-figure wass-section wass-${s.type}" ${images.length?`id="case-image-${i+1}"`:''}><div class="wass-section-copy"><span class="wass-kicker">${esc(s.label)}</span><h2>${esc(s.title)}</h2>${s.text?`<p>${esc(s.text)}</p>`:''}${s.facts?`<dl class="wass-facts">${s.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}</div>${images.length?`<div class="wass-image-grid">${images.map(img).join('')}</div>`:''}</section>`;
 };
-export function mountProjectPage(app,p){
+export function mountProjectPage(app,p,items){
  const sectioned=Array.isArray(p.caseSections),sections=sectioned?p.caseSections:[];
  const pictures=p.imagesPending?[]:(p.gallery||[]),reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const films=p.films??(p.video?[{title:p.title,poster:p.cover,source:p.video}]:[]);
  const video=films.length?renderProjectVideo(films):'';
+ const number=n=>String(n).padStart(2,'0');
+ const position=number(items.indexOf(p)+1)+' / '+number(items.length);
+ const compact=matchMedia('(max-width:700px)');
  const game=p.id==='slime-pub';
  function caption(file){
   const [heading,...copy]=p.captions?.[file]||[];
@@ -33,7 +36,22 @@ export function mountProjectPage(app,p){
  ).join('');
  const layout=game?'game-case':video?'video-case':sectioned?(p.id==='reheaven'?'reheaven-case':p.id==='hypertype'?'hypertype-case':'wass-case'):'';
  document.body.classList.add('portfolio-mode','case-mode');
- app.innerHTML=`<article class="case-page ${layout}" aria-label="${esc(p.title)} 作品详情">${portfolioShell('work')}<aside class="case-info"><h1>${esc(p.title)}</h1><dl><div class="case-about-row"><dt>About</dt><dd><p>${esc(p.summary)}</p>${(p.description||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</dd></div><div><dt>Role</dt><dd>${esc(p.roles||p.tags).split(' / ').join('<br>')}</dd></div></dl>${game?'<a class="case-play" href="https://sd5913.github.io/Group6666/" target="_blank" rel="noopener noreferrer">Play Slime Pub ↗</a>':''}<a class="case-back" href="/work">Back to work →</a></aside><div class="case-gallery">${video}${gallery||(!video&&!sectioned?'<p class="case-empty">Project images coming soon.</p>':'')}<a class="case-gallery-back" href="/work">Back to work →</a></div>${pictures.length?`<nav class="case-thumbnails" aria-label="项目图片导航">${pictures.map((g,i)=>`<button type="button" data-image="${i}" aria-label="跳转到第 ${i+1} 张：${esc(g[1])}"><img src="${esc(asset(sectioned?g[0]+'-thumb':g[0]))}" alt="" width="160" height="120" decoding="async"></button>`).join('')}</nav>`:''}<span class="case-scroll">Scroll</span></article>`;
+ app.innerHTML=`<article class="case-page ${layout}" aria-label="${esc(p.title)} 作品详情">${portfolioShell('work')}<div class="case-breadcrumb"><a href="/work" data-return><span aria-hidden="true">←</span> <span>All work</span></a><span>${position}</span></div><aside class="case-info"><div class="case-heading"><h1>${esc(p.title)}</h1></div><dl><div class="case-about-row"><dt>About</dt><dd><p>${esc(p.summary)}</p>${(p.description||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</dd></div><div class="case-roles"><dt>Role</dt><dd>${esc(p.roles||p.tags).split(' / ').map(t=>`<span>${t}</span>`).join('<br>')}</dd></div></dl>${game?'<a class="case-play" href="https://sd5913.github.io/Group6666/" target="_blank" rel="noopener noreferrer">Play Slime Pub ↗</a>':''}<a class="case-back" href="/work">Back to work →</a></aside><div class="case-gallery">${video}${gallery||(!video&&!sectioned?'<p class="case-empty">Project images coming soon.</p>':'')}<a class="case-gallery-back" data-return href="/work">Back to work →</a></div>${pictures.length?`<nav class="case-thumbnails" aria-label="项目图片导航">${pictures.map((g,i)=>`<button type="button" data-image="${i}" aria-label="跳转到第 ${i+1} 张：${esc(g[1])}"><img src="${esc(asset(sectioned?g[0]+'-thumb':g[0]))}" alt="" width="160" height="120" decoding="async"></button>`).join('')}</nav>`:''}<span class="case-scroll">Scroll</span></article>`;
+ const play=app.querySelector('.case-play'),title=app.querySelector('.case-heading');
+ const summary=app.querySelector('.case-info dl');
+ const lead=app.querySelector('.case-film-selector')||app.querySelector('.case-gallery>:is(.case-figure,.wass-section)');
+ function arrangeInfo(){
+  if(game){
+   if(compact.matches)title.append(play);
+   else app.querySelector('.case-back').before(play);
+  }else if(lead){
+   summary.classList.toggle('mobile-summary',compact.matches);
+   if(compact.matches)lead.after(summary);
+   else title.after(summary);
+  }
+ }
+ arrangeInfo();
+ compact.addEventListener('change',arrangeInfo);
  bindContactCard(app);
  if(films.length)bindFilmSelection(app,films);
  const figures=[...app.querySelectorAll(sectioned?'.wass-section[id]':'.case-figure[id]')],buttons=[...app.querySelectorAll('.case-thumbnails button')];
@@ -48,12 +66,12 @@ export function mountProjectPage(app,p){
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(sync)}
  buttons.forEach((n,i)=>n.addEventListener('click',()=>{
-  const top=scrollY+figures[i].getBoundingClientRect().top-54;
+  const top=scrollY+figures[i].getBoundingClientRect().top-(compact.matches?80:54);
   window.scrollTo({top:Math.max(0,top),behavior:reduced?'instant':'smooth'});
  }));
  figures.forEach(n=>n.querySelector('img')?.addEventListener('load',schedule));
  window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);sync();
- return ()=>{disposed=true;cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);document.body.classList.remove('portfolio-mode','case-mode')};
+ return ()=>{compact.removeEventListener('change',arrangeInfo);disposed=true;cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);document.body.classList.remove('portfolio-mode','case-mode')};
 }
 
 function renderProjectVideo(films){

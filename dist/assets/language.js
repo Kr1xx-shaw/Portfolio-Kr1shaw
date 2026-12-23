@@ -1,6 +1,8 @@
 (()=>{
  'use strict';
  const pairs=[
+ ['Profile','个人介绍'],['Tools','工具'],['Interests','兴趣'],
+ ['All work','全部作品'],['Language','语言'],['Close menu','收起菜单'],
 ["LEVEL DESIGN","关卡设计"],["PROCEDURAL LEVEL DESIGN","关卡生成设计"],
 ["PIXEL ART","像素美术"],
 ["MIDI LEVEL GENERATION","MIDI 关卡生成"],
@@ -99,15 +101,26 @@
     if(current!==value)el.setAttribute(attr,value);item.last=value;entry[attr]=item;
    }originals.set(el,entry);
   });
-  if(button){button.innerHTML=`<span lang="zh" class="${lang==='zh'?'active':''}">中</span><span aria-hidden="true">/</span><span lang="en" class="${lang==='en'?'active':''}">EN</span>`;button.setAttribute('aria-label',lang==='zh'?'Switch to English':'切换为中文');button.title=lang==='zh'?'Switch to English':'切换为中文'}
+  if(button){
+   for(const option of button.children)option.setAttribute('aria-pressed',String(option.lang===lang));
+   button.setAttribute('aria-label',lang==='zh'?'语言':'Language');
+  }
   document.title=document.title.replace(/Portfolio|作品集/g,lang==='zh'?'作品集':'Portfolio');
   observer?.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['alt','aria-label','placeholder','title']});
  }
  function schedule(){if(!frame)frame=requestAnimationFrame(apply)}
  function setLanguage(next){lang=next;try{localStorage.setItem('portfolio-language',lang)}catch{}apply();window.dispatchEvent(new CustomEvent('portfolio-languagechange',{detail:{language:lang}}))}
  function init(){
-  button=document.createElement('button');button.type='button';button.className='language-toggle';button.dataset.noTranslate='';button.addEventListener('click',()=>setLanguage(lang==='zh'?'en':'zh'));document.body.append(button);
-  const style=document.createElement('style');style.textContent='.language-toggle{position:fixed;z-index:10001;left:32%;right:auto;top:1.5%;display:flex;align-items:center;gap:8px;background:#edededf2;border:1px solid #15151540;border-radius:0;color:#151515;padding:7px 10px;font:12px/1.2 Arial,"Microsoft YaHei",sans-serif;cursor:pointer;pointer-events:auto}.language-toggle span{opacity:.4}.language-toggle .active{opacity:1;font-weight:700}.language-toggle:focus-visible{outline:2px solid #002fa7;outline-offset:3px}html[lang="zh-CN"] .about-statement,html[lang="zh-CN"] .about-personal{font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}html[lang="zh-CN"] .site-nav :is(a,button){letter-spacing:0;line-height:1.1}@media(max-width:700px){.language-toggle{left:32%;right:auto;top:48px;padding:6px 8px;font-size:11px}}';document.head.append(style);
+  button=document.createElement('div');
+  button.className='language-toggle';
+  button.dataset.noTranslate='';
+  button.setAttribute('role','group');
+  button.innerHTML='<button type="button" lang="en" aria-label="English">EN</button><button type="button" lang="zh" aria-label="中文">中</button>';
+  button.addEventListener('click',e=>{
+   const option=e.target.closest('button');
+   if(option&&option.lang!==lang)setLanguage(option.lang);
+  });
+  document.body.append(button);
   observer=new MutationObserver(schedule);apply();window.addEventListener('storage',e=>{if(e.key==='portfolio-language'&&(e.newValue==='zh'||e.newValue==='en')){lang=e.newValue;apply()}});
  }
  window.portfolioLanguage={get language(){return lang},set:setLanguage,apply};

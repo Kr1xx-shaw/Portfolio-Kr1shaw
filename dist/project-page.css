@@ -46,7 +46,6 @@
  .case-page .site-chrome .site-nav{left:7%;right:7%;top:82px;flex-direction:row;justify-content:flex-start;gap:18px}
  .case-page .site-chrome .site-nav :is(a,button){font-size:20px;min-height:44px;display:flex;align-items:center}
  .case-page .site-location,.case-page .site-email{display:none}
- body.case-mode .language-toggle{left:auto;right:7%;top:16px}
  .case-info h1{margin:0 0 26px;font-size:24px}.case-info dl>div{grid-template-columns:20% 80%;margin-bottom:24px}.case-back{margin-left:20%;font-size:13px}
  .case-gallery{width:auto;margin:0 7%;padding-top:0;padding-bottom:55px}.case-figure{margin-bottom:32px}
  .video-case .case-gallery{width:auto;margin:0 7%;padding-top:0}
