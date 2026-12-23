@@ -8,6 +8,14 @@
 .case-gallery{width:44.6%;margin-left:27.3%;padding-top:max(54px,4.8dvh);padding-bottom:8dvh}
 .case-figure{margin:0 0 8.8dvh;scroll-margin-top:54px}.case-figure img{display:block;width:100%;height:auto;background:transparent}
 .video-case .case-gallery{width:58%;margin-left:27.3%;padding-top:60px}
+.game-case .case-figure{margin-bottom:clamp(16px,3.5dvh,36px)}
+.game-case figcaption{max-width:65ch;margin-top:12px;font:14px/1.55 Arial,sans-serif}
+.case-preview{display:inline-block;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.game-case figcaption h2{text-wrap:balance;margin:0 0 6px;font:700 clamp(18px,1.6vw,26px)/1.2 PortfolioSerif,Georgia,serif;letter-spacing:-.035em}
+.game-case figcaption p{margin:0 0 .4em}
+.case-play{display:block;width:fit-content;margin:0 0 18px 26.5%;font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:701px){.game-case .case-gallery{width:58%}}
+@media(max-width:700px){.game-case .case-figure{margin-bottom:16px}.case-play{margin-left:20%}}
 .case-film-player{margin-bottom:24px}
 .case-video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#171819}
 .case-film-selector h2{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #bcbcbc;font:700 13px/1.2 B,Arial,sans-serif}

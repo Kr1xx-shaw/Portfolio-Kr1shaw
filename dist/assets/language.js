@@ -1,6 +1,22 @@
 (()=>{
  'use strict';
  const pairs=[
+["LEVEL DESIGN","关卡设计"],
+["PIXEL ART","像素美术"],
+["MIDI LEVEL GENERATION","MIDI 关卡生成"],
+["A rhythm game that turns MIDI into levels.","一款用 MIDI 谱面自动生成关卡的节奏游戏。"],
+["I worked on level design and created the MIDI preview and tavern pixel art.","我做了关卡设计、谱面预览和酒馆像素美术。"],
+["Play Slime Pub ↗","在线试玩 ↗"],["Enlarge chart ↗","放大谱面 ↗"],
+["From MIDI to a level","从 MIDI 到关卡"],
+["We built the beat and note detector with AI tools. Each MIDI track drives a different obstacle, from glide paths on long notes to pillars that close on a clap.","我们用 AI 辅助开发了节拍和音符识别功能。每条 MIDI 音轨控制一种机关。拍手声让石柱合拢，长音铺出滑翔路线。"],
+["My preview lines up the course with six MIDI tracks. Bubblegum Boing runs at 129 BPM with 96 markers.","我把关卡和六条音轨放在同一条时间轴上。图中这首歌是 129 BPM，共生成 96 个标记。"],
+["Dash on the beat","踩点冲刺"],
+["In Level 1, press Shift on the clap to dash between the pillars.","第一关，听到拍手声就按 Shift 冲过石柱。"],
+["The Slime Pub title screen with the bartender behind the counter.","《Slime Pub》标题画面，蓝色酒保站在吧台后。"],
+["The generated course and six MIDI tracks for Bubblegum Boing.","《Bubblegum Boing》的关卡预览与六条 MIDI 音轨。"],
+["A pink slime approaching closing pillars in the first level.","第一关里，粉色史莱姆即将穿过开合石柱。"],
+["A slime jumping between icy platforms in the second level.","第二关里，史莱姆在冰面平台之间跳跃。"],
+["The bartender, a pink slime and the record player in the tavern.","酒馆里的酒保、粉色史莱姆和唱片机。"],
 ["AI Short Drama","AI 短剧"],
 ["Unreal Engine-Horror Lighting Practice","Unreal Engine 恐怖场景灯光练习"],
 ["A horror lighting study in Unreal Engine, using saturated reds and hard shadows to build tension.","在 Unreal Engine 中进行的恐怖场景灯光练习，用高饱和红光和硬边阴影营造紧张感。"],
