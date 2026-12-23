@@ -47,6 +47,8 @@ body.portfolio-mode{background:#000}body.portfolio-mode>header{display:none}.por
  .work-owner{font-size:.520833vw}
 }
 
+@media(min-width:701px){.work-meta:has(.meta-role br){grid-template-columns:52% 48%;column-gap:8px}}
+.work-meta:has(.meta-role br) .meta-role{line-height:1.3;text-wrap:balance;padding-right:6px}
 /* Persistent covers follow one continuous 3D path; the index follows the same progress. */
 .portfolio-stage{overflow:clip}
 .project-paper{top:34%;animation:none;transition:none;will-change:transform;backface-visibility:hidden;transform-origin:center;touch-action:pan-y}
