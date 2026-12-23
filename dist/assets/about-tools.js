@@ -1,5 +1,5 @@
 import {mountPaperBackground} from '/assets/paper-background.js?v=33-global-pointer';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
+import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=61-arrows';
 const software=[['Photoshop',651],['剪映',1826],['Illustrator',940],['Seedance',1235],['Codex',360],['Suno',1535],['Figma',60]];
 const interests=[
  ['Filmmaking',636,232,259,294],['Art & Design',359,256,262,272],

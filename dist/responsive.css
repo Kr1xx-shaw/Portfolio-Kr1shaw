@@ -9,6 +9,10 @@
 .language-toggle button:focus-visible,.mobile-menu:focus-visible,.work-entry:focus-visible{outline:2px solid #002fa7;outline-offset:2px}
 html[lang="zh-CN"] :is(.about-statement,.about-personal){font-family:"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:0}
 html[lang="zh-CN"] .site-nav :is(a,button){letter-spacing:0;line-height:1.1}
+.ui-arrow{display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.1em;pointer-events:none}
+.site-nav .ui-arrow{margin-right:.16em}
+.case-play .ui-arrow,.case-preview .ui-arrow{margin-left:.25em}
+.work-controls .ui-arrow{width:16px;height:16px;vertical-align:middle}
 .mobile-menu,.case-breadcrumb{display:none}
 @media(max-width:700px){
  html{scrollbar-gutter:auto;--paper:#f5f5f3;--edge:clamp(16px,5.13vw,28px);--bar:71px;--rule:1px solid #c9c9c6}
@@ -49,13 +53,13 @@ html[lang="zh-CN"] .site-nav :is(a,button){letter-spacing:0;line-height:1.1}
  .work-entry[data-work-id="slime-pub"] img{aspect-ratio:3828/1962}
  .entry-heading{display:flex;gap:13px;align-items:center;margin:16px 0 7px}
  .entry-heading h2{font:700 clamp(21px,6.15vw,30px)/1.16 PortfolioSerif,Georgia,serif;margin:0;letter-spacing:-.05em;overflow-wrap:anywhere;text-wrap:balance}
- .entry-heading>span{margin-left:auto;font:22px/1 Arial,sans-serif}
+ .entry-heading>.ui-arrow{margin-left:auto;width:20px;height:20px}
  .entry-roles{margin-left:28px;font-size:13px;color:#505050;line-height:1.5}
  .case-page{padding:0 0 24px}
  .case-breadcrumb,.case-heading,.case-info dl>div.case-roles{display:flex;align-items:center;justify-content:space-between;gap:12px}
  .case-breadcrumb{height:52px;margin:0 var(--edge)}
  .case-breadcrumb a{color:#151515;display:flex;align-items:center;gap:7px;height:44px}
- .case-breadcrumb a span:first-child{font:20px Arial,sans-serif}
+ .case-breadcrumb .ui-arrow{width:17px;height:17px}
  .case-page .case-info{margin:0 var(--edge);padding:0;font:14px/1.65 B,"Microsoft YaHei",sans-serif}
  .case-page .case-info h1{font-size:clamp(28px,8vw,44px);line-height:1.14;letter-spacing:-.055em;margin:0;text-wrap:balance}
  .case-heading{min-height:50px;margin:5px 0 18px}
@@ -95,7 +99,7 @@ html[lang="zh-CN"] .site-nav :is(a,button){letter-spacing:0;line-height:1.1}
  .intro-signature h1{font:700 18.7vw/.89 PortfolioSerif,Georgia,serif;letter-spacing:-.08em;margin:0 0 0 -.045em}
  .intro-signature p{font:700 4.4vw/1 PortfolioSerif,Georgia,serif;letter-spacing:-.04em;text-align:right;margin:12px 0 0}
  .mobile-intro .hero-enter{display:flex;align-items:flex-end;justify-content:space-between;padding:0 var(--edge) max(32px,env(safe-area-inset-bottom));font:700 20px PortfolioSerif,Georgia,serif;letter-spacing:-.045em;cursor:pointer}
- .mobile-intro .hero-enter span:last-child{font:28px/1 Arial,sans-serif}
+ .mobile-intro .hero-enter .ui-arrow{width:24px;height:24px}
  .mobile-profile{background:var(--paper);min-height:100dvh;color:#151515}
  .profile-body{margin:0 var(--edge);padding:28px 0 50px}
  .profile-body h1{font:700 44px/1.15 PortfolioSerif,Georgia,serif;letter-spacing:-.055em;margin:0}

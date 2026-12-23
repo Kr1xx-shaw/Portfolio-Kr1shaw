@@ -1,5 +1,5 @@
 import {stockopolySection} from '/assets/stockopoly-sections.js?v=37-stock-layout';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
+import {arrow, bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=61-arrows';
 import {interceptionSection} from '/assets/interception-sections.js?v=28-interception';
 import {hypertypeSection} from '/assets/hypertype-sections.js?v=49-image-only';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,7 +28,7 @@ export function mountProjectPage(app,p,items){
  function caption(file){
   const [heading,...copy]=p.captions?.[file]||[];
   if(!heading)return '';
-  const preview=file===p.fullSizePreview?`<a class="case-preview" href="${esc(asset(file))}" target="_blank" rel="noopener noreferrer">Enlarge chart ↗</a>`:'';
+  const preview=file===p.fullSizePreview?`<a class="case-preview" href="${esc(asset(file))}" target="_blank" rel="noopener noreferrer">Enlarge chart ${arrow('open')}</a>`:'';
   return `<figcaption><h2>${esc(heading)}</h2>${copy.map(t=>`<p>${esc(t)}</p>`).join('')}${preview}</figcaption>`;
  }
  const gallery=sectioned?sections.map((s,i)=>sectionMarkup(s,i)).join(''):pictures.map(([file,alt,width=1800,height=1350],i)=>
@@ -36,7 +36,7 @@ export function mountProjectPage(app,p,items){
  ).join('');
  const layout=game?'game-case':video?'video-case':sectioned?(p.id==='reheaven'?'reheaven-case':p.id==='hypertype'?'hypertype-case':'wass-case'):'';
  document.body.classList.add('portfolio-mode','case-mode');
- app.innerHTML=`<article class="case-page ${layout}" aria-label="${esc(p.title)} 作品详情">${portfolioShell('work')}<div class="case-breadcrumb"><a href="/work" data-return><span aria-hidden="true">←</span> <span>All work</span></a><span>${position}</span></div><aside class="case-info"><div class="case-heading"><h1>${esc(p.title)}</h1></div><dl><div class="case-about-row"><dt>About</dt><dd><p>${esc(p.summary)}</p>${(p.description||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</dd></div><div class="case-roles"><dt>Role</dt><dd>${esc(p.roles||p.tags).split(' / ').map(t=>`<span>${t}</span>`).join('<br>')}</dd></div></dl>${game?'<a class="case-play" href="https://sd5913.github.io/Group6666/" target="_blank" rel="noopener noreferrer">Play Slime Pub ↗</a>':''}<a class="case-back" href="/work">Back to work →</a></aside><div class="case-gallery">${video}${gallery||(!video&&!sectioned?'<p class="case-empty">Project images coming soon.</p>':'')}<a class="case-gallery-back" data-return href="/work">Back to work →</a></div>${pictures.length?`<nav class="case-thumbnails" aria-label="项目图片导航">${pictures.map((g,i)=>`<button type="button" data-image="${i}" aria-label="跳转到第 ${i+1} 张：${esc(g[1])}"><img src="${esc(asset(sectioned?g[0]+'-thumb':g[0]))}" alt="" width="160" height="120" decoding="async"></button>`).join('')}</nav>`:''}<span class="case-scroll">Scroll</span></article>`;
+ app.innerHTML=`<article class="case-page ${layout}" aria-label="${esc(p.title)} 作品详情">${portfolioShell('work')}<div class="case-breadcrumb"><a href="/work" data-return>${arrow('left')} <span>All work</span></a><span>${position}</span></div><aside class="case-info"><div class="case-heading"><h1>${esc(p.title)}</h1></div><dl><div class="case-about-row"><dt>About</dt><dd><p>${esc(p.summary)}</p>${(p.description||[]).map(t=>`<p>${esc(t)}</p>`).join('')}</dd></div><div class="case-roles"><dt>Role</dt><dd>${esc(p.roles||p.tags).split(' / ').map(t=>`<span>${t}</span>`).join('<br>')}</dd></div></dl>${game?`<a class="case-play" href="https://sd5913.github.io/Group6666/" target="_blank" rel="noopener noreferrer">Play Slime Pub ${arrow('open')}</a>`:''}<a class="case-back" href="/work">Back to work ${arrow('right')}</a></aside><div class="case-gallery">${video}${gallery||(!video&&!sectioned?'<p class="case-empty">Project images coming soon.</p>':'')}<a class="case-gallery-back" data-return href="/work">Back to work ${arrow('right')}</a></div>${pictures.length?`<nav class="case-thumbnails" aria-label="项目图片导航">${pictures.map((g,i)=>`<button type="button" data-image="${i}" aria-label="跳转到第 ${i+1} 张：${esc(g[1])}"><img src="${esc(asset(sectioned?g[0]+'-thumb':g[0]))}" alt="" width="160" height="120" decoding="async"></button>`).join('')}</nav>`:''}<span class="case-scroll">Scroll</span></article>`;
  const play=app.querySelector('.case-play'),title=app.querySelector('.case-heading');
  const summary=app.querySelector('.case-info dl');
  const lead=app.querySelector('.case-film-selector')||app.querySelector('.case-gallery>:is(.case-figure,.wass-section)');

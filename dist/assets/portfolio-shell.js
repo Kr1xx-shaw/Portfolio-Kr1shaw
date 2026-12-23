@@ -1,8 +1,20 @@
 // One viewport-based shell shared by Work, About and project pages.
 const email = 'chris190731@qq.com';
 
+// Use geometry so the platform emoji font cannot change the arrows.
+export function arrow(direction='right'){
+ const d={
+  open:'M4 16 16 4 M5 4h11v11',
+  right:'M2 10h16 M11 3l7 7-7 7',
+  left:'M18 10H2 M9 3l-7 7 7 7',
+  up:'M10 18V2 M3 9l7-7 7 7',
+  down:'M10 2v16 M3 11l7 7 7-7'
+ }[direction];
+ return `<svg class="ui-arrow" aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"><path d="${d}"/></svg>`;
+}
+
 export function portfolioShell(active) {
- const link = (id, label, url) => `<a href="${url}"${active === id ? ' aria-current="page"' : ''}>${active === id ? '→' : ''}${label}</a>`;
+ const link = (id, label, url) => `<a href="${url}"${active === id ? ' aria-current="page"' : ''}>${active === id ? arrow() : ''}${label}</a>`;
  return `
   <div class="site-chrome">
    <a class="site-brand" href="/">XICHEN ZHAO</a>

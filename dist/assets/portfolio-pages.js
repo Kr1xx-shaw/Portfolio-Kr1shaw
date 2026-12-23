@@ -1,5 +1,5 @@
 import {mountPaperBackground} from '/assets/paper-background.js?v=33-global-pointer';
-import {bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=60-mobile';
+import {arrow, bindContactCard, portfolioShell} from '/assets/portfolio-shell.js?v=61-arrows';
 export function mountPortfolio(app,items,{work=false}={}){
  const compact=matchMedia('(max-width:700px)');
  let cleanup;
@@ -26,14 +26,14 @@ function renderPortfolio(app,items,work,mobile){
    const roles=(p.roles||p.tags).split(' / ').map(tag=>`<span>${esc(label(tag))}</span>`).join(' · ');
    return `<a class="work-entry" href="${url(p)}" data-work-id="${esc(p.id)}">
     ${p.imagesPending?'':`<img style="aspect-ratio:${ratios[p.id]||'16/9'}" src="${esc(image(p))}" alt="" loading="${i<2?'eager':'lazy'}" decoding="async">`}
-    <div class="entry-heading"><small>${number(i+1)}</small><h2>${esc(p.title)}</h2><span aria-hidden="true">↗</span></div>
+    <div class="entry-heading"><small>${number(i+1)}</small><h2>${esc(p.title)}</h2>${arrow('open')}</div>
     <div class="entry-roles">${roles}</div></a>`;
   }).join('');
   app.innerHTML=`${work?'':`<section class="mobile-intro">
     <div class="hero-paper-background" aria-hidden="true"></div>
     <span class="intro-field">Visual / Multimedia</span>
     <div class="intro-signature"><h1>XICHEN<br>ZHAO</h1><p>KRIS SHAW</p></div>
-    <button class="hero-enter"><span>Selected work</span><span aria-hidden="true">↓</span></button>
+    <button class="hero-enter"><span>Selected work</span>${arrow('down')}</button>
    </section>`}
    <section class="work-feed">${portfolioShell('work')}
     <div class="feed-heading"><h1>Selected work</h1><span><b>01</b> / ${number(items.length)}</span></div>
@@ -70,7 +70,7 @@ function renderPortfolio(app,items,work,mobile){
   };
  }
  const summaries={hypertype:'An exploration of letterforms through typography, print and motion.','wass-fresh':'A seasonal produce brand connecting packaging and digital experiences.',interception:'Playful characters bringing plant-based food closer to everyday life.',stockopoly:'Turning financial decisions and emotions into a playable experience.',seahi:'Connecting seafood shopping, information and character design.',greenhouse:'An interactive spatial narrative exploring protection and control.'};
- app.innerHTML=`<div class="portfolio-track"><section class="portfolio-stage" aria-label="Selected work"><div class="work-surface">${portfolioShell('work')}<div class="work-meta"><dl><dt>Project</dt><dd class="meta-title"></dd><dt>Role</dt><dd class="meta-role"></dd></dl><dl class="meta-context"><dt>Context</dt><dd>Selected work</dd><dt>Focus</dt><dd class="meta-focus"></dd></dl></div><div class="work-art" aria-label="项目封面"></div><nav class="work-index" aria-label="选择项目">${items.map((p,i)=>`<button data-select="${i}" aria-label="查看 ${esc(p.title)}"><span class="index-category">${esc(p.tags.split(' / ')[0])}</span><strong>${esc(p.title)}</strong><span class="index-rule">—</span><span class="index-summary">${esc(summaries[p.id]||p.summary)}</span></button>`).join('')}</nav><div class="work-count"><span>Selected work</span><b>01</b><small>/${String(items.length).padStart(2,'0')}</small></div><div class="work-controls"><button class="work-prev" aria-label="上一个项目">↑</button><button class="work-next" aria-label="下一个项目">↓</button></div><a class="view-project">View project ↗</a><span class="work-scroll">Scroll</span><a class="work-owner" href="/admin">Manage</a></div>${intro}</section></div>`;
+ app.innerHTML=`<div class="portfolio-track"><section class="portfolio-stage" aria-label="Selected work"><div class="work-surface">${portfolioShell('work')}<div class="work-meta"><dl><dt>Project</dt><dd class="meta-title"></dd><dt>Role</dt><dd class="meta-role"></dd></dl><dl class="meta-context"><dt>Context</dt><dd>Selected work</dd><dt>Focus</dt><dd class="meta-focus"></dd></dl></div><div class="work-art" aria-label="项目封面"></div><nav class="work-index" aria-label="选择项目">${items.map((p,i)=>`<button data-select="${i}" aria-label="查看 ${esc(p.title)}"><span class="index-category">${esc(p.tags.split(' / ')[0])}</span><strong>${esc(p.title)}</strong><span class="index-rule">—</span><span class="index-summary">${esc(summaries[p.id]||p.summary)}</span></button>`).join('')}</nav><div class="work-count"><span>Selected work</span><b>01</b><small>/${String(items.length).padStart(2,'0')}</small></div><div class="work-controls"><button class="work-prev" aria-label="上一个项目">${arrow('up')}</button><button class="work-next" aria-label="下一个项目">${arrow('down')}</button></div><a class="view-project">View project ${arrow('open')}</a><span class="work-scroll">Scroll</span><a class="work-owner" href="/admin">Manage</a></div>${intro}</section></div>`;
  bindContactCard(app);
  const track=app.querySelector('.portfolio-track'),stage=app.querySelector('.portfolio-stage'),cover=app.querySelector('.landing-cover'),titleLayer=app.querySelector('.hero-title-layer'),art=app.querySelector('.work-art'),index=[...app.querySelectorAll('[data-select]')];
  const disposeBackground=mountPaperBackground(app.querySelector('.hero-paper-background'),{home:true});
